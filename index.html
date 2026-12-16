@@ -26,7 +26,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Syne:wght@800&family=Bebas+Neue&family=Playfair+Display:ital,wght@1,700&family=Pacifico&family=Space+Grotesk:wght@700&family=Unbounded:wght@700&family=Righteous&display=swap" rel="stylesheet">
   
   <style>
 /* ==========================================================
@@ -1030,6 +1030,179 @@ svg.brand { stroke: none !important; }
   .duo-info .kunal-line { font-size: .74rem; line-height: 1.3; }
 }
 
+/* ==========================================================
+   SIDE ICONS — Instagram + WhatsApp hamesha side me
+   ========================================================== */
+.side-social {
+  position: fixed; right: 20px; bottom: 20px; z-index: 95;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+}
+.side-social .ig-float, .side-social .wa-float { position: relative; right: auto; bottom: auto; }
+@media (max-width: 860px) {
+  /* Phone/tablet: screen ke right edge par, beech me — footer ke paas nahi */
+  .side-social {
+    right: 10px; bottom: auto; top: 50%; transform: translateY(-50%); gap: 12px;
+    padding: 8px 6px; border-radius: 999px;
+    background: rgba(7,6,15,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .side-social .ig-float, .side-social .wa-float {
+    width: 46px; height: 46px; min-width: 46px; padding: 0; justify-content: center; border-radius: 50%;
+  }
+  .side-social .ig-float svg { width: 23px; height: 23px; }
+  .side-social .wa-float svg { width: 25px; height: 25px; }
+  .side-social .ig-float-label { display: none; }
+  .side-social .ig-float:hover, .side-social .ig-float:focus-visible { gap: 0; padding: 0; }
+}
+
+/* ==========================================================
+   MOBILE FIX — koi bhi glow/effect screen se bahar na nikle
+   (pehle section ki 700px roshni phone par page ko chauda kar deti thi,
+   jisse side icons aur menu button screen ke bahar chale jaate the)
+   ========================================================== */
+html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+.section::before { width: min(700px, 100%); }
+.section, .marquee, .site-footer, .hero { overflow-x: clip; }
+
+/* ==========================================================
+   STYLISH HEADER — floating glass capsule
+   ========================================================== */
+.site-header { height: auto; padding: 14px 0; background: transparent !important; box-shadow: none !important; transition: padding .35s; }
+.site-header .nav {
+  position: relative; padding: 8px 10px 8px 10px; border-radius: 999px;
+  background: rgba(14,11,28,.35); backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
+  transition: background .35s, box-shadow .35s;
+}
+.site-header .nav::before { /* gradient border */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(120deg, rgba(167,139,250,.7), rgba(255,255,255,.12) 35%, rgba(255,255,255,.05) 60%, rgba(236,72,153,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.site-header.is-scrolled { padding: 8px 0; }
+.site-header.is-scrolled .nav { background: rgba(10,8,22,.82); box-shadow: 0 18px 40px -20px rgba(0,0,0,.8), 0 0 30px -10px rgba(139,92,246,.5); }
+.brand { padding-right: 6px; }
+.brand-text { font-family: "Syne", var(--sans); font-weight: 800; letter-spacing: -.01em; font-size: 1.12rem; }
+.brand-text em { background: linear-gradient(120deg, #c4b5fd, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav-menu { gap: 4px; }
+.nav-menu a:not(.btn) { padding: 9px 15px; border-radius: 999px; font-size: .93rem; transition: background .3s, color .3s; }
+.nav-menu a:not(.btn)::after { display: none; }
+.nav-menu a:not(.btn):hover { background: rgba(255,255,255,.07); }
+.nav-menu a.is-active { background: rgba(139,92,246,.22); color: #fff; box-shadow: inset 0 0 0 1px rgba(167,139,250,.4); }
+.nav-cta { margin-left: 8px; }
+.nav-cta .btn { gap: 8px; padding: .7em 1.2em; }
+.nav-cta svg { width: 17px; height: 17px; }
+.menu-extra { display: none; }
+
+/* ==========================================================
+   STYLISH MENU BUTTON (☰ → ✕)
+   ========================================================== */
+.nav-toggle {
+  display: none; position: relative; z-index: 120; width: auto; height: 46px; padding: 0 16px 0 14px;
+  border-radius: 999px; cursor: pointer; border: 0; color: #fff;
+  background: linear-gradient(135deg, #6d28d9, #a855f7);
+  box-shadow: 0 10px 24px -10px rgba(139,92,246,.9), inset 0 1px 0 rgba(255,255,255,.3);
+  align-items: center; gap: 10px; flex-direction: row;
+  transition: transform .3s, box-shadow .3s;
+}
+.nav-toggle:active { transform: scale(.95); }
+.nav-toggle span {
+  position: absolute; left: 14px; height: 2.5px; margin: 0; border-radius: 3px; background: #fff;
+  transition: transform .45s cubic-bezier(.7,0,.2,1), width .35s, opacity .25s, top .35s;
+}
+.nav-toggle span:nth-child(1) { top: 15px; width: 20px; }
+.nav-toggle span:nth-child(2) { top: 21.5px; width: 13px; }
+.nav-toggle span:nth-child(3) { top: 28px; width: 17px; }
+.nav-toggle:hover span:nth-child(2), .nav-toggle:hover span:nth-child(3) { width: 20px; }
+.nt-text { margin-left: 30px; font-style: normal; font-family: "Syne", var(--sans); font-weight: 800; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.nav-toggle[aria-expanded="true"] { background: #fff; color: #111; }
+.nav-toggle[aria-expanded="true"] span { background: #111; width: 20px; top: 21.5px; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .site-header { padding: 10px 0; }
+  .site-header .nav { padding: 6px 6px 6px 8px; }
+  .nav-toggle { display: inline-flex; }
+  .brand-text { font-size: 1rem; }
+  /* Full-screen stylish menu */
+  .nav-menu {
+    gap: 6px; padding: 110px 28px 40px; justify-content: flex-start; align-items: stretch;
+    background:
+      radial-gradient(500px 360px at 100% 0%, rgba(139,92,246,.45), transparent 70%),
+      radial-gradient(420px 320px at 0% 100%, rgba(236,72,153,.22), transparent 70%),
+      rgba(7,6,15,.98);
+  }
+  .nav-menu li { opacity: 0; transform: translateY(16px); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .nav-menu.is-open li { opacity: 1; transform: none; }
+  .nav-menu.is-open li:nth-child(2) { transition-delay: .05s; } .nav-menu.is-open li:nth-child(3) { transition-delay: .1s; }
+  .nav-menu.is-open li:nth-child(4) { transition-delay: .15s; } .nav-menu.is-open li:nth-child(5) { transition-delay: .2s; }
+  .nav-menu.is-open li:nth-child(6) { transition-delay: .25s; } .nav-menu.is-open li:nth-child(7) { transition-delay: .3s; }
+  .nav-menu.is-open li:nth-child(8) { transition-delay: .35s; }
+  .nav-menu a:not(.btn) {
+    display: block; font-family: "Syne", var(--sans); font-weight: 800; font-size: 1.9rem; letter-spacing: -.01em;
+    padding: 8px 4px; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.08); color: #fff;
+  }
+  .nav-menu a:not(.btn):hover, .nav-menu a.is-active { background: none; box-shadow: none; color: #c4b5fd; }
+  .nav-cta { margin: 18px 0 0; }
+  .nav-cta .btn { width: 100%; padding: 1em; font-size: 1rem; }
+  .menu-extra { display: block; margin-top: 22px; }
+  .menu-tag { color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
+  .menu-social { display: flex; gap: 12px; }
+  .menu-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; }
+  .menu-ico svg { width: 24px; height: 24px; }
+  .menu-ico--insta { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+  .menu-ico--wa { background: #25D366; }
+}
+@media (max-width: 380px) { .nt-text { display: none; } .nav-toggle { width: 46px; padding: 0; } .nav-toggle span { left: 13px; } }
+
+/* ==========================================================
+   MARQUEE — har service alag unique font me
+   ========================================================== */
+.marquee { padding: 22px 0; }
+.marquee-track { align-items: center; gap: 30px; font-size: clamp(1.15rem, 2.4vw, 1.75rem); }
+.marquee i { font-size: .8em; }
+.mf { line-height: 1; }
+.mf-1 { font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: -.02em; }
+.mf-2 { font-family: "Bebas Neue", sans-serif; font-size: 1.35em; letter-spacing: .06em; color: transparent; -webkit-text-stroke: 1.2px #c4b5fd; }
+.mf-3 { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; }
+.mf-4 { font-family: "Pacifico", cursive; font-size: 1.05em; background: linear-gradient(120deg, #f0abfc, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .1em; }
+.mf-5 { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: .85em; text-transform: uppercase; letter-spacing: .02em; }
+.mf-6 { font-family: "Righteous", sans-serif; font-size: 1.05em; background: linear-gradient(120deg, #a78bfa, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mf-7 { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: .95em; padding: .25em .7em; border-radius: 999px; border: 1px solid rgba(196,181,253,.5); background: rgba(139,92,246,.15); }
+
+/* Header glass ko pseudo-element par shift kiya — taaki mobile menu poori screen par khule */
+.site-header .nav, .site-header.is-scrolled .nav { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; z-index: 0; }
+.site-header .nav::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: rgba(14,11,28,.35); backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
+  transition: background .35s, box-shadow .35s;
+}
+.site-header.is-scrolled .nav::after { background: rgba(10,8,22,.82); box-shadow: 0 18px 40px -20px rgba(0,0,0,.8), 0 0 30px -10px rgba(139,92,246,.5); }
+.brand-text { white-space: nowrap; }
+.nav-toggle[aria-expanded="true"] .nt-text { font-size: 0; }
+.nav-toggle[aria-expanded="true"] .nt-text::before { content: "Close"; font-size: .82rem; }
+@media (max-width: 860px) {
+  .brand { gap: 9px; }
+  .brand-text { font-size: .95rem; }
+  .menu-ico { flex: none; overflow: hidden; }
+}
+@media (max-width: 360px) { .brand-text { font-size: .86rem; } }
+@media (max-width: 860px) {
+  .nav-menu a.menu-ico {
+    width: 48px; height: 48px; padding: 0; border: 0; border-radius: 14px; display: grid; place-items: center;
+    font-size: 0; box-shadow: 0 10px 22px -10px rgba(0,0,0,.6);
+  }
+  .nav-menu a.menu-ico--insta { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+  .nav-menu a.menu-ico--wa { background: #25D366; }
+}
+@media (max-width: 480px) {
+  .nt-text { display: none; }
+  .nav-toggle { width: 46px; padding: 0; justify-content: center; }
+  .nav-toggle span { left: 13px; }
+}
+
 </style>
 
   <!-- Structured data (sirf verified details) -->
@@ -1106,6 +1279,7 @@ svg.brand { stroke: none !important; }
 
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
+        <em class="nt-text" aria-hidden="true">Menu</em>
       </button>
 
       <ul class="nav-menu" id="nav-menu">
@@ -1115,7 +1289,14 @@ svg.brand { stroke: none !important; }
         <li><a href="#team">Team</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a class="btn btn--primary btn--sm wa-link" href="https://wa.me/919896678043" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></li>
+        <li class="nav-cta"><a class="btn btn--primary btn--sm wa-link" href="https://wa.me/919896678043" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp Us</a></li>
+        <li class="menu-extra" aria-hidden="false">
+          <p class="menu-tag">Websites · Ads · Social · Video · SEO</p>
+          <div class="menu-social">
+            <a class="menu-ico menu-ico--insta js-instagram" href="https://www.instagram.com/thekodexdigital/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+            <a class="menu-ico menu-ico--wa wa-link" href="https://wa.me/919896678043" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+          </div>
+        </li>
       </ul>
     </nav>
   </header>
@@ -1208,8 +1389,8 @@ svg.brand { stroke: none !important; }
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Website Design &amp; Development</span><i>✦</i><span>Meta Ads Management</span><i>✦</i><span>Google Ads Management</span><i>✦</i><span>Social Media Management</span><i>✦</i><span>Professional Video Editing</span><i>✦</i><span>AI Video Creation</span><i>✦</i><span>SEO Optimization</span><i>✦</i>
-        <span>Website Design &amp; Development</span><i>✦</i><span>Meta Ads Management</span><i>✦</i><span>Google Ads Management</span><i>✦</i><span>Social Media Management</span><i>✦</i><span>Professional Video Editing</span><i>✦</i><span>AI Video Creation</span><i>✦</i><span>SEO Optimization</span><i>✦</i>
+        <span class="mf mf-1">Website Design &amp; Development</span><i>✦</i><span class="mf mf-2">Meta Ads Management</span><i>✦</i><span class="mf mf-3">Google Ads Management</span><i>✦</i><span class="mf mf-4">Social Media Management</span><i>✦</i><span class="mf mf-5">Professional Video Editing</span><i>✦</i><span class="mf mf-6">AI Video Creation</span><i>✦</i><span class="mf mf-7">SEO Optimization</span><i>✦</i>
+        <span class="mf mf-1">Website Design &amp; Development</span><i>✦</i><span class="mf mf-2">Meta Ads Management</span><i>✦</i><span class="mf mf-3">Google Ads Management</span><i>✦</i><span class="mf mf-4">Social Media Management</span><i>✦</i><span class="mf mf-5">Professional Video Editing</span><i>✦</i><span class="mf mf-6">AI Video Creation</span><i>✦</i><span class="mf mf-7">SEO Optimization</span><i>✦</i>
       </div>
     </div>
 
@@ -1596,6 +1777,8 @@ svg.brand { stroke: none !important; }
   </footer>
 
   <!-- Floating WhatsApp -->
+  <!-- Side icons: Instagram + WhatsApp (phone par right side me beech me, desktop par neeche right) -->
+  <div class="side-social">
   <a class="ig-float js-instagram" href="https://www.instagram.com/thekodexdigital/" target="_blank" rel="noopener noreferrer" aria-label="Follow The Kodex Digital on Instagram">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
     <span class="ig-float-label">@thekodexdigital</span>
@@ -1603,6 +1786,7 @@ svg.brand { stroke: none !important; }
   <a class="wa-float wa-link" href="https://wa.me/919896678043" target="_blank" rel="noopener noreferrer" aria-label="Chat with The Kodex Digital Agency on WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
+  </div>
 
   <script>
 /* ==========================================================
